@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Visible Hand — Agentic UX Pattern Library</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+    @keyframes slide-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes typing { from { width: 0 } to { width: 100% } }
+    @keyframes blink { 50% { border-color: transparent } }
+    @keyframes expand { from { max-height: 0; opacity: 0; } to { max-height: 200px; opacity: 1; } }
+    @keyframes glow { 0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); } 50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); } }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-glow { animation: glow 2s ease-in-out infinite; }
+    html { scroll-behavior: smooth; }
+    * { scrollbar-width: thin; scrollbar-color: #4b5563 transparent; }
+    input[type="range"] { -webkit-appearance: none; background: #374151; border-radius: 9999px; height: 8px; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #8b5cf6, #ec4899); cursor: pointer; }
+  </style>
+</head>
+<body class="bg-slate-950 text-white">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // ============ NAVIGATION ============
+    function Nav({ activeSection }) {
+      const links = [
+        { id: 'hero', label: 'Overview' },
+        { id: 'tension', label: 'The Problem' },
+        { id: 'steering', label: 'Steering Loops' },
+        { id: 'fluid', label: 'Fluid UI' },
+        { id: 'reasoning', label: 'Visible Reasoning' },
+        { id: 'timeline', label: 'Sprint Plan' },
+      ];
+      return (
+        <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800">
+          <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div className="font-bold text-lg bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              The Visible Hand
+            </div>
+            <div className="flex gap-1">
+              {links.map(link => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  className={`px-3 py-1.5 rounded-lg text-sm transition-all ${
+                    activeSection === link.id
+                      ? 'bg-purple-500/20 text-purple-300'
+                      : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </nav>
+      );
+    }
+
+    // ============ HERO SECTION ============
+    function HeroSection() {
+      return (
+        <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-slate-950 to-pink-900/20" />
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl" />
+
+          <div className="relative z-10 text-center max-w-4xl mx-auto px-6">
+            <div className="text-8xl mb-8 animate-float">✋</div>
+            <h1 className="text-6xl font-bold mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+              The Visible Hand
+            </h1>
+            <p className="text-2xl text-slate-300 mb-8">
+              Design Patterns for Agentic UX
+            </p>
+            <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-12">
+              A horizontal design initiative to create consistent, trustworthy patterns for human-AI collaboration across all our products.
+            </p>
+
+            <div className="grid grid-cols-3 gap-6 max-w-3xl mx-auto">
+              {[
+                { icon: '🎮', title: 'Steering Loops', desc: 'Critique & course-correct', color: 'blue' },
+                { icon: '✨', title: 'Fluid UI', desc: 'Just-in-time interfaces', color: 'purple' },
+                { icon: '🧠', title: 'Visible Reasoning', desc: 'Opening the black box', color: 'amber' },
+              ].map((pillar, i) => (
+                <a
+                  key={pillar.title}
+                  href={`#${pillar.title.toLowerCase().replace(' ', '-').replace('steering-loops', 'steering').replace('visible-reasoning', 'reasoning')}`}
+                  className={`p-6 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:border-${pillar.color}-500/50 transition-all hover:scale-105 hover:bg-slate-800/80 group`}
+                >
+                  <div className="text-4xl mb-3">{pillar.icon}</div>
+                  <h3 className="font-bold text-white mb-1">{pillar.title}</h3>
+                  <p className="text-slate-400 text-sm">{pillar.desc}</p>
+                </a>
+              ))}
+            </div>
+
+            <div className="mt-16">
+              <a href="#tension" className="text-slate-500 hover:text-white transition-colors">
+                <span className="block text-sm mb-2">Scroll to explore</span>
+                <span className="text-2xl">↓</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // ============ TENSION SECTION ============
+    function TensionSection() {
+      return (
+        <section id="tension" className="py-32 px-6">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-16">
+              <span className="text-purple-400 font-medium">The Challenge</span>
+              <h2 className="text-4xl font-bold mt-2 mb-4">The Autonomy-Control Paradox</h2>
+              <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+                Agents are powerful <em>because</em> they work autonomously, yet trustworthy <em>only if</em> users can steer them.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-8 mb-16">
+              <div className="p-8 rounded-2xl bg-gradient-to-br from-amber-500/10 to-orange-500/10 border border-amber-500/30">
+                <h3 className="text-xl font-bold text-amber-400 mb-4">More Autonomy</h3>
+                <ul className="space-y-3 text-slate-300">
+                  <li className="flex items-center gap-2"><span className="text-green-400">✓</span> Faster task completion</li>
+                  <li className="flex items-center gap-2"><span className="text-green-400">✓</span> Lower cognitive load</li>
+                  <li className="flex items-center gap-2"><span className="text-red-400">✗</span> Risk: Loss of agency</li>
+                  <li className="flex items-center gap-2"><span className="text-red-400">✗</span> Risk: Trust erosion</li>
+                </ul>
+              </div>
+              <div className="p-8 rounded-2xl bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-500/30">
+                <h3 className="text-xl font-bold text-blue-400 mb-4">More Control</h3>
+                <ul className="space-y-3 text-slate-300">
+                  <li className="flex items-center gap-2"><span className="text-green-400">✓</span> Higher confidence</li>
+                  <li className="flex items-center gap-2"><span className="text-green-400">✓</span> Predictable outcomes</li>
+                  <li className="flex items-center gap-2"><span className="text-red-400">✗</span> Risk: Tedious overhead</li>
+                  <li className="flex items-center gap-2"><span className="text-red-400">✗</span> Risk: Negates agent value</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="text-center p-8 rounded-2xl bg-slate-800/50 border border-purple-500/30">
+              <p className="text-xl text-slate-300">
+                The answer isn't picking a point on this spectrum—<br/>
+                it's making the spectrum <span className="text-purple-400 font-bold">navigable</span>.
+              </p>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // ============ STEERING LOOPS SECTION ============
+    function SteeringSection() {
+      const [appliedChips, setAppliedChips] = useState([]);
+      const [sliderVal, setSliderVal] = useState(50);
+      const chips = ['Too formal', 'Too long', 'Wrong tone', 'Missing context'];
+
+      const outputText = appliedChips.length === 0
+        ? "We are pleased to announce the launch of our new product offering..."
+        : appliedChips.includes('Too formal')
+          ? "Hey! We just dropped something awesome..."
+          : "We're excited to share our latest update...";
+
+      return (
+        <section id="steering" className="py-32 px-6 bg-gradient-to-b from-slate-950 via-blue-950/20 to-slate-950">
+          <div className="max-w-5xl mx-auto">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-4xl">🎮</span>
+              <span className="text-blue-400 font-medium">Pillar 1</span>
+            </div>
+            <h2 className="text-4xl font-bold mb-4">Steering Loops</h2>
+            <p className="text-slate-400 text-lg mb-12 max-w-2xl">
+              Patterns that let users critique and course-correct without starting over. The key insight: <em>corrections should feel additive, not destructive.</em>
+            </p>
+
+            <div className="grid grid-cols-2 gap-12">
+              {/* Principles */}
+              <div>
+                <h3 className="text-xl font-bold mb-6 text-white">Design Principles</h3>
+                <div className="space-y-4">
+                  {[
+                    { title: 'Graduated Intervention', desc: 'Match correction depth to deviation size' },
+                    { title: 'Preserve Momentum', desc: 'Show that steering input is additive' },
+                    { title: 'Make Critique Cheap', desc: 'Lower effort than doing it yourself' },
+                    { title: 'Close the Loop Visibly', desc: 'Show how feedback is incorporated' },
+                  ].map((p, i) => (
+                    <div key={i} className="p-4 rounded-xl bg-slate-800/50 border-l-4 border-blue-500">
+                      <h4 className="font-bold text-white">{p.title}</h4>
+                      <p className="text-slate-400 text-sm">{p.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Interactive Demo */}
+              <div>
+                <h3 className="text-xl font-bold mb-6 text-white">Try It: Critique Chips</h3>
+                <div className="p-6 rounded-2xl bg-slate-800/80 border border-slate-700">
+                  <div className="p-4 rounded-xl bg-slate-900/50 mb-4 min-h-[80px]">
+                    <p className={`text-slate-300 transition-all ${appliedChips.length > 0 ? 'text-green-300' : ''}`}>
+                      {outputText}
+                    </p>
+                    {appliedChips.length > 0 && (
+                      <p className="text-xs text-blue-400 mt-2">✓ Agent incorporated your feedback</p>
+                    )}
+                  </div>
+
+                  <p className="text-slate-500 text-sm mb-3">Click to provide feedback:</p>
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {chips.map(chip => (
+                      <button
+                        key={chip}
+                        onClick={() => !appliedChips.includes(chip) && setAppliedChips([...appliedChips, chip])}
+                        className={`px-3 py-1.5 rounded-full text-sm transition-all ${
+                          appliedChips.includes(chip)
+                            ? 'bg-blue-500/20 text-blue-300 ring-2 ring-blue-500/50'
+                            : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
+                        }`}
+                      >
+                        {chip}
+                      </button>
+                    ))}
+                  </div>
+
+                  <p className="text-slate-500 text-sm mb-3">Dimension slider:</p>
+                  <div className="flex justify-between text-xs text-slate-500 mb-1">
+                    <span>Concise</span>
+                    <span>Detailed</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value={sliderVal}
+                    onChange={(e) => setSliderVal(e.target.value)}
+                    className="w-full"
+                  />
+
+                  {appliedChips.length > 0 && (
+                    <button
+                      onClick={() => setAppliedChips([])}
+                      className="mt-4 text-sm text-slate-500 hover:text-white"
+                    >
+                      ↺ Reset demo
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Pattern Cards */}
+            <h3 className="text-xl font-bold mt-16 mb-6 text-white">Pattern Library</h3>
+            <div className="grid grid-cols-4 gap-4">
+              {[
+                { name: 'Critique Chips', desc: 'One-click feedback tokens', icon: '💬' },
+                { name: 'Dimension Sliders', desc: 'Tunable output axes', icon: '🎚️' },
+                { name: 'Inline Redlining', desc: 'Mark up output directly', icon: '✏️' },
+                { name: 'Branch Points', desc: 'Fork from any decision', icon: '🌿' },
+              ].map((p, i) => (
+                <div key={i} className="p-4 rounded-xl bg-slate-800/50 border border-slate-700/50 hover:border-blue-500/50 transition-all">
+                  <div className="text-2xl mb-2">{p.icon}</div>
+                  <h4 className="font-bold text-white text-sm">{p.name}</h4>
+                  <p className="text-slate-500 text-xs">{p.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // ============ FLUID UI SECTION ============
+    function FluidSection() {
+      const [phase, setPhase] = useState('idle'); // idle, working, presenting
+      const [showPanel, setShowPanel] = useState(false);
+
+      useEffect(() => {
+        if (phase === 'working') {
+          const timer = setTimeout(() => setPhase('presenting'), 2000);
+          return () => clearTimeout(timer);
+        }
+      }, [phase]);
+
+      return (
+        <section id="fluid" className="py-32 px-6 bg-gradient-to-b from-slate-950 via-purple-950/20 to-slate-950">
+          <div className="max-w-5xl mx-auto">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-4xl">✨</span>
+              <span className="text-purple-400 font-medium">Pillar 2</span>
+            </div>
+            <h2 className="text-4xl font-bold mb-4">Fluid UI</h2>
+            <p className="text-slate-400 text-lg mb-12 max-w-2xl">
+              Interfaces that breathe with the task—expanding when input is needed, contracting during autonomous work. <em>The UI is a river, not a lake.</em>
+            </p>
+
+            <div className="grid grid-cols-2 gap-12">
+              {/* Principles */}
+              <div>
+                <h3 className="text-xl font-bold mb-6 text-white">Design Principles</h3>
+                <div className="space-y-4">
+                  {[
+                    { title: 'Appear When Needed', desc: 'UI elements have lifecycles tied to relevance' },
+                    { title: 'Progressive Disclosure++', desc: 'Don\'t just reveal more—reveal differently' },
+                    { title: 'Spatial Stability', desc: 'Anchors persist even as content changes' },
+                    { title: 'Anticipatory Surfaces', desc: 'Show controls before the blocking moment' },
+                  ].map((p, i) => (
+                    <div key={i} className="p-4 rounded-xl bg-slate-800/50 border-l-4 border-purple-500">
+                      <h4 className="font-bold text-white">{p.title}</h4>
+                      <p className="text-slate-400 text-sm">{p.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Interactive Demo */}
+              <div>
+                <h3 className="text-xl font-bold mb-6 text-white">Try It: Adaptive Zones</h3>
+                <div className="p-6 rounded-2xl bg-slate-800/80 border border-slate-700 min-h-[320px] relative">
+
+                  {phase === 'idle' && (
+                    <div className="text-center py-8">
+                      <p className="text-slate-400 mb-4">Watch the UI adapt to agent state</p>
+                      <button
+                        onClick={() => setPhase('working')}
+                        className="px-6 py-3 bg-purple-600 hover:bg-purple-500 rounded-xl font-medium transition-colors"
+                      >
+                        Start Task
+                      </button>
+                    </div>
+                  )}
+
+                  {phase === 'working' && (
+                    <div className="py-8">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-3 h-3 bg-purple-500 rounded-full animate-pulse" />
+                        <span className="text-purple-300">Agent working...</span>
+                      </div>
+                      <div className="h-2 bg-slate-700 rounded-full overflow-hidden">
+                        <div className="h-full bg-gradient-to-r from-purple-500 to-pink-500 animate-pulse" style={{width: '60%'}} />
+                      </div>
+                      <p className="text-slate-500 text-sm mt-4 italic">
+                        💡 Notice: Minimal UI during autonomous work
+                      </p>
+                    </div>
+                  )}
+
+                  {phase === 'presenting' && (
+                    <div className="flex gap-4">
+                      <div className="flex-1">
+                        <div className="p-4 rounded-xl bg-slate-900/50 mb-3">
+                          <p className="text-slate-300">Here's the result of your request...</p>
+                        </div>
+                        <button
+                          onClick={() => setShowPanel(!showPanel)}
+                          className="text-sm text-purple-400 hover:text-purple-300"
+                        >
+                          {showPanel ? 'Hide' : 'Show'} details →
+                        </button>
+                        <p className="text-slate-500 text-xs mt-4 italic">
+                          💡 UI expanded to show controls
+                        </p>
+                      </div>
+
+                      {showPanel && (
+                        <div className="w-40 p-3 rounded-xl bg-purple-500/10 border border-purple-500/30 animate-[slide-up_0.3s_ease-out]">
+                          <p className="text-purple-300 text-xs font-medium mb-2">Context Panel</p>
+                          <p className="text-slate-400 text-xs">Appeared on demand</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {phase === 'presenting' && (
+                    <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-slate-700/50 border border-slate-600">
+                      <p className="text-slate-400 text-xs">Steering Tray (expanded)</p>
+                      <button
+                        onClick={() => { setPhase('idle'); setShowPanel(false); }}
+                        className="text-xs text-slate-500 hover:text-white mt-1"
+                      >
+                        ↺ Reset demo
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Pattern Cards */}
+            <h3 className="text-xl font-bold mt-16 mb-6 text-white">Pattern Library</h3>
+            <div className="grid grid-cols-4 gap-4">
+              {[
+                { name: 'Task Ribbons', desc: 'Expand/contract by phase', icon: '📊' },
+                { name: 'Context Bubbles', desc: 'Floating contextual UI', icon: '💭' },
+                { name: 'Morphing Cards', desc: 'State-based layout shifts', icon: '🔄' },
+                { name: 'Ghost Affordances', desc: 'Hints of possible actions', icon: '👻' },
+              ].map((p, i) => (
+                <div key={i} className="p-4 rounded-xl bg-slate-800/50 border border-slate-700/50 hover:border-purple-500/50 transition-all">
+                  <div className="text-2xl mb-2">{p.icon}</div>
+                  <h4 className="font-bold text-white text-sm">{p.name}</h4>
+                  <p className="text-slate-500 text-xs">{p.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // ============ REASONING SECTION ============
+    function ReasoningSection() {
+      const [showConfidence, setShowConfidence] = useState(false);
+      const [expandedStep, setExpandedStep] = useState(null);
+
+      const output = [
+        { text: 'Tokyo (Days 1-3)', confidence: 0.92 },
+        { text: 'Kyoto (Days 4-6)', confidence: 0.88 },
+        { text: 'Hakone (Days 7-8)', confidence: 0.65 },
+      ];
+
+      const reasoning = [
+        { step: 'Analyzed preferences', alt: 'Could have weighted food higher' },
+        { step: 'Checked weather data', alt: 'Rainy season uncertainty' },
+        { step: 'Optimized route', alt: 'Reverse order also viable' },
+      ];
+
+      const getColor = (c) => c >= 0.85 ? '#4ade80' : c >= 0.7 ? '#fbbf24' : '#fb7185';
+      const getBg = (c) => c >= 0.85 ? 'rgba(74, 222, 128, 0.1)' : c >= 0.7 ? 'rgba(251, 191, 36, 0.1)' : 'rgba(251, 113, 133, 0.15)';
+
+      return (
+        <section id="reasoning" className="py-32 px-6 bg-gradient-to-b from-slate-950 via-amber-950/20 to-slate-950">
+          <div className="max-w-5xl mx-auto">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-4xl">🧠</span>
+              <span className="text-amber-400 font-medium">Pillar 3</span>
+            </div>
+            <h2 className="text-4xl font-bold mb-4">Visible Reasoning</h2>
+            <p className="text-slate-400 text-lg mb-12 max-w-2xl">
+              Transparency that builds trust without overwhelming. <em>Show decisions, uncertainties, and trade-offs—not raw logs.</em>
+            </p>
+
+            <div className="grid grid-cols-2 gap-12">
+              {/* Principles */}
+              <div>
+                <h3 className="text-xl font-bold mb-6 text-white">Design Principles</h3>
+                <div className="space-y-4">
+                  {[
+                    { title: 'Right Abstraction Level', desc: 'Decisions & trade-offs, not tokens' },
+                    { title: 'Confidence as Design', desc: 'Visual weight signals certainty' },
+                    { title: 'Audit on Demand', desc: 'Drill down like a debugger' },
+                    { title: 'Show Sources', desc: 'Provenance builds trust' },
+                  ].map((p, i) => (
+                    <div key={i} className="p-4 rounded-xl bg-slate-800/50 border-l-4 border-amber-500">
+                      <h4 className="font-bold text-white">{p.title}</h4>
+                      <p className="text-slate-400 text-sm">{p.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Interactive Demo */}
+              <div>
+                <h3 className="text-xl font-bold mb-6 text-white">Try It: Confidence Overlay</h3>
+                <div className="p-6 rounded-2xl bg-slate-800/80 border border-slate-700">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-slate-400 text-sm">Agent output:</span>
+                    <button
+                      onClick={() => setShowConfidence(!showConfidence)}
+                      className={`px-3 py-1 rounded-lg text-sm transition-all ${
+                        showConfidence ? 'bg-amber-500/20 text-amber-400' : 'bg-slate-700 text-slate-400'
+                      }`}
+                    >
+                      {showConfidence ? '📊 Hide' : '📊 Show'} Confidence
+                    </button>
+                  </div>
+
+                  <div className="space-y-2 mb-6">
+                    {output.map((item, i) => (
+                      <div
+                        key={i}
+                        className="p-3 rounded-xl transition-all"
+                        style={{
+                          background: showConfidence ? getBg(item.confidence) : 'rgba(51, 65, 85, 0.3)',
+                          borderLeft: showConfidence ? `3px solid ${getColor(item.confidence)}` : 'none'
+                        }}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-slate-200">{item.text}</span>
+                          {showConfidence && (
+                            <span className="text-xs" style={{ color: getColor(item.confidence) }}>
+                              {Math.round(item.confidence * 100)}%
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <p className="text-slate-500 text-sm mb-3">Decision points (click to expand):</p>
+                  <div className="space-y-2">
+                    {reasoning.map((r, i) => (
+                      <div key={i}>
+                        <button
+                          onClick={() => setExpandedStep(expandedStep === i ? null : i)}
+                          className="w-full text-left p-2 rounded-lg bg-slate-700/30 hover:bg-slate-700/50 transition-all text-sm flex items-center justify-between"
+                        >
+                          <span className="text-slate-300">{r.step}</span>
+                          <span className="text-slate-500">{expandedStep === i ? '−' : '+'}</span>
+                        </button>
+                        {expandedStep === i && (
+                          <div className="mt-1 p-2 rounded-lg bg-amber-500/10 text-amber-300 text-xs animate-[slide-up_0.2s_ease-out]">
+                            Alternative: {r.alt}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Pattern Cards */}
+            <h3 className="text-xl font-bold mt-16 mb-6 text-white">Pattern Library</h3>
+            <div className="grid grid-cols-4 gap-4">
+              {[
+                { name: 'Reasoning Traces', desc: 'Expandable decision chain', icon: '🔍' },
+                { name: 'Confidence Gradients', desc: 'Visual certainty signals', icon: '🌡️' },
+                { name: 'Decision Points', desc: 'Alternatives considered', icon: '🔀' },
+                { name: 'Source Anchors', desc: 'Inline provenance links', icon: '📎' },
+              ].map((p, i) => (
+                <div key={i} className="p-4 rounded-xl bg-slate-800/50 border border-slate-700/50 hover:border-amber-500/50 transition-all">
+                  <div className="text-2xl mb-2">{p.icon}</div>
+                  <h4 className="font-bold text-white text-sm">{p.name}</h4>
+                  <p className="text-slate-500 text-xs">{p.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // ============ TIMELINE SECTION ============
+    function TimelineSection() {
+      const phases = [
+        {
+          name: 'Foundation',
+          weeks: '1-4',
+          color: 'blue',
+          tasks: ['Audit existing agentic surfaces', 'User research: diary studies', 'Competitive analysis', 'Establish vocabulary'],
+          deliverable: 'Research synthesis + pattern inventory'
+        },
+        {
+          name: 'Exploration',
+          weeks: '5-10',
+          color: 'purple',
+          tasks: ['Design sprints (2 weeks/pillar)', 'Rapid prototyping (3-4 per pillar)', 'Concept testing', 'Internal critiques'],
+          deliverable: 'Validated pattern prototypes'
+        },
+        {
+          name: 'Synthesis',
+          weeks: '11-14',
+          color: 'pink',
+          tasks: ['Consolidate pattern library', 'Design system components', 'Document principles', 'Adoption roadmap'],
+          deliverable: 'Agentic UX Pattern Library'
+        },
+      ];
+
+      const team = [
+        { role: '2 Senior Designers', type: 'core' },
+        { role: '1 UX Researcher', type: 'core' },
+        { role: '1 Design Technologist', type: 'core' },
+        { role: 'Product team reps', type: 'extended' },
+        { role: 'Frontend architect', type: 'extended' },
+        { role: 'AI/ML advisor', type: 'extended' },
+      ];
+
+      return (
+        <section id="timeline" className="py-32 px-6 bg-gradient-to-b from-slate-950 to-slate-900">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-16">
+              <span className="text-pink-400 font-medium">The Plan</span>
+              <h2 className="text-4xl font-bold mt-2 mb-4">14-Week Sprint Schedule</h2>
+              <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+                A focused initiative to establish foundational patterns and deliver a reusable library.
+              </p>
+            </div>
+
+            {/* Timeline */}
+            <div className="relative mb-20">
+              <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-slate-800 -translate-x-1/2" />
+
+              {phases.map((phase, i) => (
+                <div key={phase.name} className={`relative flex items-center gap-8 mb-12 ${i % 2 === 0 ? '' : 'flex-row-reverse'}`}>
+                  <div className={`flex-1 ${i % 2 === 0 ? 'text-right pr-8' : 'text-left pl-8'}`}>
+                    <div className={`inline-block p-6 rounded-2xl bg-slate-800/50 border border-${phase.color}-500/30`}>
+                      <div className="flex items-center gap-2 mb-2 justify-end">
+                        <span className={`text-${phase.color}-400 font-bold`}>Phase {i + 1}: {phase.name}</span>
+                        <span className="text-slate-500 text-sm">Weeks {phase.weeks}</span>
+                      </div>
+                      <ul className={`text-slate-400 text-sm space-y-1 ${i % 2 === 0 ? 'text-right' : 'text-left'}`}>
+                        {phase.tasks.map((t, j) => (
+                          <li key={j}>{t}</li>
+                        ))}
+                      </ul>
+                      <div className={`mt-4 pt-4 border-t border-slate-700 text-xs ${i % 2 === 0 ? 'text-right' : 'text-left'}`}>
+                        <span className="text-slate-500">Deliverable: </span>
+                        <span className={`text-${phase.color}-400`}>{phase.deliverable}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className={`absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-${phase.color}-500 border-4 border-slate-950 z-10`} />
+
+                  <div className="flex-1" />
+                </div>
+              ))}
+            </div>
+
+            {/* Team */}
+            <div className="grid grid-cols-2 gap-8">
+              <div className="p-6 rounded-2xl bg-slate-800/50 border border-slate-700">
+                <h3 className="text-lg font-bold text-white mb-4">Core Team</h3>
+                <div className="space-y-2">
+                  {team.filter(t => t.type === 'core').map((t, i) => (
+                    <div key={i} className="flex items-center gap-2 text-slate-300">
+                      <span className="w-2 h-2 bg-purple-500 rounded-full" />
+                      {t.role}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="p-6 rounded-2xl bg-slate-800/50 border border-slate-700">
+                <h3 className="text-lg font-bold text-white mb-4">Extended Team</h3>
+                <div className="space-y-2">
+                  {team.filter(t => t.type === 'extended').map((t, i) => (
+                    <div key={i} className="flex items-center gap-2 text-slate-300">
+                      <span className="w-2 h-2 bg-slate-500 rounded-full" />
+                      {t.role}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* CTA */}
+            <div className="mt-16 text-center p-8 rounded-2xl bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-blue-500/10 border border-purple-500/30">
+              <h3 className="text-2xl font-bold text-white mb-2">Let's build the visible hand together.</h3>
+              <p className="text-slate-400 mb-6">Ready to bring these patterns to life?</p>
+              <div className="flex items-center justify-center gap-4">
+                <a href="#hero" className="px-6 py-3 bg-purple-600 hover:bg-purple-500 rounded-xl font-medium transition-colors">
+                  Back to Top
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // ============ MAIN APP ============
+    function App() {
+      const [activeSection, setActiveSection] = useState('hero');
+
+      useEffect(() => {
+        const handleScroll = () => {
+          const sections = ['hero', 'tension', 'steering', 'fluid', 'reasoning', 'timeline'];
+          const scrollPos = window.scrollY + 200;
+
+          for (const section of sections) {
+            const el = document.getElementById(section);
+            if (el && el.offsetTop <= scrollPos && el.offsetTop + el.offsetHeight > scrollPos) {
+              setActiveSection(section);
+              break;
+            }
+          }
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      return (
+        <>
+          <Nav activeSection={activeSection} />
+          <HeroSection />
+          <TensionSection />
+          <SteeringSection />
+          <FluidSection />
+          <ReasoningSection />
+          <TimelineSection />
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
